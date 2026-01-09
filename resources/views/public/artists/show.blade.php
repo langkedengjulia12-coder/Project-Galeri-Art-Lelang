@@ -20,7 +20,7 @@
                 <div class="card-body text-center">
                     {{-- Photo --}}
                     @if($artist->image)
-                        <img src="{{ asset('storage/' . $artist->image) }}" 
+                        <img src="{{ $artist->image_url }}" 
                              class="rounded-circle shadow mb-3"
                              alt="{{ $artist->name }}"
                              style="width: 200px; height: 200px; object-fit: cover;">
@@ -136,7 +136,7 @@
                             @foreach($artist->artworks->take(6) as $artwork)
                             <div class="col-md-6 col-lg-4">
                                 <div class="card h-100">
-                                    <img src="{{ asset('storage/' . $artwork->image) }}" 
+                                    <img src="{{ $artwork->image_url }}" 
                                          class="card-img-top" 
                                          alt="{{ $artwork->title }}"
                                          style="height: 180px; object-fit: cover;">

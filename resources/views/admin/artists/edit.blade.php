@@ -58,7 +58,7 @@
                 <div class="col-md-12 mb-3">
                     <label class="form-label">Foto Profil Saat Ini</label>
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $artist->image) }}" 
+                        <img src="{{ $artist->image_url }}" 
                              alt="{{ $artist->name }}" 
                              class="img-thumbnail rounded-circle"
                              style="width: 150px; height: 150px; object-fit: cover;">

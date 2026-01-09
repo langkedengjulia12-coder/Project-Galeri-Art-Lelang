@@ -13,6 +13,7 @@
     </style>
 </head>
 <body>
+    @include('partials.back-button')
     <nav class="navbar navbar-light bg-white rounded shadow-sm mb-4">
         <div class="container">
             <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">
@@ -47,7 +48,7 @@
                 @foreach($items as $item)
                     @php
                         $imageUrl = $item->image
-                            ? asset('storage/' . $item->image)
+                            ? $item->image_url
                             : 'https://via.placeholder.com/600x400?text=Artwork';
                     @endphp
                     <div class="col-md-4 mb-4">

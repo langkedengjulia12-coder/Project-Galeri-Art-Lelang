@@ -54,7 +54,7 @@
                         <td>{{ $artist->id }}</td>
                         <td>
                             @if($artist->image)
-                                <img src="{{ asset('storage/' . $artist->image) }}" 
+                                <img src="{{ $artist->image_url }}" 
                                      alt="{{ $artist->name }}" 
                                      class="rounded-circle"
                                      style="width: 60px; height: 60px; object-fit: cover;">

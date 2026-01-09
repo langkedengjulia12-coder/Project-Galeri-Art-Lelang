@@ -112,7 +112,7 @@
                 <label class="form-label">Gambar Koleksi</label>
                 @if($collection->image)
                 <div class="mb-2">
-                    <img src="{{ asset('storage/' . $collection->image) }}" style="max-width:200px;max-height:200px;object-fit:cover;" class="rounded">
+                    <img src="{{ $collection->image_url }}" style="max-width:200px;max-height:200px;object-fit:cover;" class="rounded">
                 </div>
                 @endif
                 <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">

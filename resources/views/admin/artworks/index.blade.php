@@ -69,7 +69,7 @@
                         <td>{{ $artwork->id }}</td>
                         <td>
                             @if($artwork->image)
-                                <img src="{{ asset('storage/' . $artwork->image) }}" 
+                                <img src="{{ $artwork->image_url }}" 
                                      alt="{{ $artwork->title }}" 
                                      class="img-thumbnail"
                                      style="width: 80px; height: 80px; object-fit: cover;">

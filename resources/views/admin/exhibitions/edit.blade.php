@@ -94,7 +94,7 @@
                 <div class="col-md-12 mb-3">
                     <label class="form-label">Gambar Saat Ini</label>
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $exhibition->image) }}" 
+                        <img src="{{ $exhibition->image_url }}" 
                              alt="{{ $exhibition->title }}" 
                              class="img-thumbnail"
                              style="max-width: 300px;">

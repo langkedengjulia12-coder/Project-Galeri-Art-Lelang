@@ -15,7 +15,7 @@
         <div class="col-md-6 mb-4">
             @if($auction->artwork && $auction->artwork->image)
                 <div class="card border-0 shadow-lg">
-                    <img src="{{ asset('storage/' . $auction->artwork->image) }}" 
+                    <img src="{{ $auction->artwork->image_url }}" 
                          class="card-img-top rounded" 
                          alt="{{ $auction->artwork->title }}"
                          style="width: 100%; height: auto; max-height: 500px; object-fit: contain;">

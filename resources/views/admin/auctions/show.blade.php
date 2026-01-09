@@ -28,7 +28,7 @@
                 {{-- Gambar Artwork --}}
                 @if($auction->artwork && $auction->artwork->image)
                     <div class="text-center mb-4">
-                        <img src="{{ asset('storage/' . $auction->artwork->image) }}" 
+                        <img src="{{ $auction->artwork->image_url }}" 
                              alt="{{ $auction->artwork->title }}" 
                              class="img-fluid rounded shadow"
                              style="max-height: 400px;">

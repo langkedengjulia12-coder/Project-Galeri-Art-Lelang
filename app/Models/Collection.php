@@ -20,4 +20,18 @@ class Collection extends Model
         'collection_number',
         'category',
     ];
+
+    /**
+     * Accessor: full image URL for collection
+     */
+    public function getImageUrlAttribute()
+    {
+        if ($this->image) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->image)) {
+                return route('storage.file', ['path' => $this->image]);
+            }
+            return asset('storage/' . $this->image);
+        }
+        return 'https://via.placeholder.com/600x400?text=' . urlencode($this->title ?? 'Collection');
+    }
 }

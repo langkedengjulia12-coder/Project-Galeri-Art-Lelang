@@ -143,22 +143,28 @@ class Article extends Model
     }
 
     /**
-     * Accessor: Get full image URL
+     * Accessor: Get full image URL (prefer internal storage route if file exists)
      */
     public function getImageUrlAttribute()
     {
         if ($this->image) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->image)) {
+                return route('storage.file', ['path' => $this->image]);
+            }
             return asset('storage/' . $this->image);
         }
         return asset('images/default-article.jpg');
     }
 
     /**
-     * Accessor: Get thumbnail URL
+     * Accessor: Get thumbnail URL (prefer internal storage route if file exists)
      */
     public function getThumbnailUrlAttribute()
     {
         if ($this->thumbnail) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->thumbnail)) {
+                return route('storage.file', ['path' => $this->thumbnail]);
+            }
             return asset('storage/' . $this->thumbnail);
         }
         return $this->image_url;

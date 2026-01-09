@@ -27,7 +27,7 @@
             <div class="card-body">
                 {{-- Gambar Utama --}}
                 <div class="text-center mb-4">
-                    <img src="{{ asset('storage/' . $artwork->image) }}" 
+                    <img src="{{ $artwork->image_url }}" 
                          alt="{{ $artwork->title }}" 
                          class="img-fluid rounded shadow"
                          style="max-height: 500px;">

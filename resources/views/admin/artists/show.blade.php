@@ -8,7 +8,7 @@
         <div class="card">
             <div class="card-body text-center">
                 @if($artist->image)
-                    <img src="{{ asset('storage/' . $artist->image) }}" 
+                    <img src="{{ $artist->image_url }}" 
                          alt="{{ $artist->name }}" 
                          class="rounded-circle img-thumbnail mb-3"
                          style="width: 200px; height: 200px; object-fit: cover;">
@@ -134,7 +134,7 @@
                     @forelse($artist->artworks as $artwork)
                     <div class="col-md-4">
                         <div class="card">
-                            <img src="{{ asset('storage/' . $artwork->image) }}" 
+                            <img src="{{ $artwork->image_url }}" 
                                  class="card-img-top" 
                                  alt="{{ $artwork->title }}"
                                  style="height: 150px; object-fit: cover;">

@@ -27,7 +27,7 @@
                     <td>{{ $article->id }}</td>
                     <td>
                         @if($article->image)
-                            <img src="{{ asset('storage/' . $article->image) }}" style="width:60px;height:60px;object-fit:cover;" class="rounded">
+                            <img src="{{ $article->image_url }}" style="width:60px;height:60px;object-fit:cover;" class="rounded">
                         @else
                             <div class="bg-secondary" style="width:60px;height:60px;"></div>
                         @endif

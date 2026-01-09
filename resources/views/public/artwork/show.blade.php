@@ -17,7 +17,7 @@
         {{-- Image Section --}}
         <div class="col-md-7 mb-4">
             <div class="card border-0 shadow-lg">
-                <img src="{{ asset('storage/' . $artwork->image) }}" 
+                <img src="{{ $artwork->image_url }}" 
                      class="card-img-top rounded" 
                      alt="{{ $artwork->title }}"
                      style="width: 100%; height: auto; max-height: 600px; object-fit: contain;">
@@ -41,7 +41,7 @@
                 <a href="{{ route('artists.show', $artwork->artist) }}" class="text-decoration-none">
                     <div class="d-flex align-items-center">
                         @if($artwork->artist->image)
-                            <img src="{{ asset('storage/' . $artwork->artist->image) }}" 
+                            <img src="{{ $artwork->artist->image_url }}" 
                                  class="rounded-circle me-3"
                                  style="width: 50px; height: 50px; object-fit: cover;">
                         @endif
@@ -165,7 +165,7 @@
             @foreach($relatedArtworks as $related)
             <div class="col-md-3">
                 <div class="card h-100">
-                    <img src="{{ asset('storage/' . $related->image) }}" 
+                    <img src="{{ $related->image_url }}" 
                          class="card-img-top" 
                          alt="{{ $related->title }}"
                          style="height: 200px; object-fit: cover;">

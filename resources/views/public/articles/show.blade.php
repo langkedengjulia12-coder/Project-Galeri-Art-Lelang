@@ -22,7 +22,7 @@
             </div>
 
             @if($article->image)
-                <img src="{{ asset('storage/' . $article->image) }}" class="img-fluid rounded shadow mb-4" alt="{{ $article->title }}">
+                <img src="{{ $article->image_url }}" class="img-fluid rounded shadow mb-4" alt="{{ $article->title }}">
             @endif
 
             <div class="article-content" style="font-size: 1.1rem; line-height: 1.8; text-align: justify;">

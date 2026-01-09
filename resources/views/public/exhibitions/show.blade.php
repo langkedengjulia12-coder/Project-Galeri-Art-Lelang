@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-8">
             @if($exhibition->image)
-                <img src="{{ asset('storage/' . $exhibition->image) }}" class="img-fluid rounded shadow mb-4" alt="{{ $exhibition->title }}">
+                <img src="{{ $exhibition->image_url }}" class="img-fluid rounded shadow mb-4" alt="{{ $exhibition->title }}">
             @endif
 
             <h1 class="mb-3">{{ $exhibition->title }}</h1>
@@ -53,7 +53,7 @@
                 <div class="card-body">
                     @forelse($exhibition->artworks as $artwork)
                         <div class="d-flex mb-3 pb-3 border-bottom">
-                            <img src="{{ asset('storage/' . $artwork->image) }}" class="rounded me-2" 
+                            <img src="{{ $artwork->image_url }}" class="rounded me-2" 
                                  style="width: 60px; height: 60px; object-fit: cover;">
                             <div>
                                 <strong class="d-block">{{ Str::limit($artwork->title, 25) }}</strong>

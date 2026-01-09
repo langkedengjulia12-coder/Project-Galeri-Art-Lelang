@@ -27,7 +27,7 @@
             <div class="card-body">
                 @if($exhibition->image)
                     <div class="text-center mb-4">
-                        <img src="{{ asset('storage/' . $exhibition->image) }}" 
+                        <img src="{{ $exhibition->image_url }}" 
                              alt="{{ $exhibition->title }}" 
                              class="img-fluid rounded shadow"
                              style="max-height: 400px;">
@@ -101,7 +101,7 @@
             <div class="card-body">
                 @forelse($exhibition->artworks as $artwork)
                     <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
-                        <img src="{{ asset('storage/' . $artwork->image) }}" 
+                        <img src="{{ $artwork->image_url }}" 
                              alt="{{ $artwork->title }}" 
                              class="rounded me-3"
                              style="width: 60px; height: 60px; object-fit: cover;">

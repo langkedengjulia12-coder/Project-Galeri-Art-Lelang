@@ -19,7 +19,7 @@
 <div class="row">
     <div class="col-md-6 mb-4">
         <div class="card border-0 shadow-lg">
-            <img src="{{ asset('storage/' . $collection->image) }}" 
+            <img src="{{ $collection->image_url }}" 
                  class="card-img-top rounded" 
                  alt="{{ $collection->title }}"
                  style="width: 100%; height: auto; max-height: 600px; object-fit: contain;">

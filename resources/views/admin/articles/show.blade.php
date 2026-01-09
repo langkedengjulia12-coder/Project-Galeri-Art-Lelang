@@ -28,7 +28,7 @@
                 {{-- Gambar --}}
                 @if($article->image)
                     <div class="text-center mb-4">
-                        <img src="{{ asset('storage/' . $article->image) }}" 
+                        <img src="{{ $article->image_url }}" 
                              alt="{{ $article->title }}" 
                              class="img-fluid rounded shadow"
                              style="max-height: 400px;">
@@ -132,7 +132,7 @@
             </div>
             <div class="card-body text-center">
                 @if($article->artwork->image)
-                    <img src="{{ asset('storage/' . $article->artwork->image) }}" 
+                    <img src="{{ $article->artwork->image_url }}" 
                          alt="{{ $article->artwork->title }}" 
                          class="img-fluid rounded mb-2"
                          style="max-height: 150px;">

@@ -45,4 +45,18 @@ class Artwork extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    /**
+     * Accessor: full image URL (uses storage route if file exists in storage disk)
+     */
+    public function getImageUrlAttribute()
+    {
+        if ($this->image) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->image)) {
+                return route('storage.file', ['path' => $this->image]);
+            }
+            return asset('storage/' . $this->image);
+        }
+        return 'https://via.placeholder.com/600x400?text=' . urlencode($this->title ?? 'Artwork');
+    }
 }

@@ -16,7 +16,7 @@
     <div class="card-body">
         <div class="row">
             <div class="col-md-5">
-                <img src="{{ asset('storage/' . $collection->image) }}" class="img-fluid rounded shadow" alt="{{ $collection->title }}">
+                <img src="{{ $collection->image_url }}" class="img-fluid rounded shadow" alt="{{ $collection->title }}">
                 <div class="mt-3">
                     <span class="badge bg-{{ $collection->is_displayed ? 'success' : 'secondary' }}">
                         {{ $collection->is_displayed ? 'Ditampilkan di Website' : 'Tidak Ditampilkan' }}

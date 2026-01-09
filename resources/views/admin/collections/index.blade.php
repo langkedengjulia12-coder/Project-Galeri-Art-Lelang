@@ -25,7 +25,7 @@
                 @forelse($collections as $collection)
                 <tr>
                     <td>{{ $collection->id }}</td>
-                    <td><img src="{{ asset('storage/' . $collection->image) }}" style="width:60px;height:60px;object-fit:cover;" class="rounded"></td>
+                    <td><img src="{{ $collection->image_url }}" style="width:60px;height:60px;object-fit:cover;" class="rounded"></td>
                     <td><strong>{{ $collection->title }}</strong></td>
                     <td>{{ $collection->collection_number ?? '-' }}</td>
                     <td><span class="badge bg-info">{{ ucfirst($collection->category) }}</span></td>

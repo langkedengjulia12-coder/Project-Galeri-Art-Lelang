@@ -34,7 +34,7 @@
                 @if($article->image)
                 <div class="col-md-12 mb-3">
                     <label>Gambar Saat Ini</label><br>
-                    <img src="{{ asset('storage/' . $article->image) }}" style="max-width:300px;" class="img-thumbnail">
+                    <img src="{{ $article->image_url }}" style="max-width:300px;" class="img-thumbnail">
                 </div>
                 @endif
 

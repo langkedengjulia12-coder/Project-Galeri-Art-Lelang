@@ -28,4 +28,18 @@ class Exhibition extends Model
     {
         return $this->belongsToMany(Artwork::class, 'artwork_exhibition');
     }
+
+    /**
+     * Accessor: full image URL for exhibition
+     */
+    public function getImageUrlAttribute()
+    {
+        if ($this->image) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->image)) {
+                return route('storage.file', ['path' => $this->image]);
+            }
+            return asset('storage/' . $this->image);
+        }
+        return 'https://via.placeholder.com/800x400?text=' . urlencode($this->title ?? 'Exhibition');
+    }
 }
